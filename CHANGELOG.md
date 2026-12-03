@@ -1,5 +1,8 @@
 # IPtProxy Changelog
 
+## 5.10.0
+- Updated Lyrebird to version 0.10.1.
+
 ## 5.9.0
 - Updated Snowflake to version 2.15.4.
 - Fixed minor vulnerability stemming from outdated dependencies of Snowflake. 

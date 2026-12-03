@@ -15,8 +15,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "IPtProxy",
-            url: "https://github.com/tladesignz/IPtProxy/releases/download/5.9.0/IPtProxy.xcframework.zip",
-            checksum: "8aea53dfd7eec8045dfc0e5f58ca328d444233258f9892f3ad381733a0763dfa"
+            url: "https://github.com/tladesignz/IPtProxy/releases/download/5.10.0/IPtProxy.xcframework.zip",
+            checksum: "b7a09fa7244f279b137fa4cdb654d01b9a7c11c5d52dba9a11ce2015aa3b1c92"
         ),
     ],
     swiftLanguageModes: [.v6]
