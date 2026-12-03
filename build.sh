@@ -8,7 +8,7 @@ if [ "$1" = "android" ]; then
   # excludes 32bit x86 architecture, add it if needed with android/386
   TARGET=android/arm64,android/arm,android/amd64
   OUTPUT=IPtProxy.aar
-  MIN_NDK_VERSION=28
+  MIN_NDK_VERSION=30
 
   NDK_SOURCE_PROPERTIES="$ANDROID_NDK_HOME/source.properties"
 
