@@ -51,7 +51,8 @@ else
     git clone --depth 1 --branch "f1b9b97a" https://github.com/tladesignz/dnstt.git
 fi
 
-TEMPDIR="$(mktemp -d)"
+TEMPDIR="/tmp/ipt"
+rm -rf "$TEMPDIR" && mkdir "$TEMPDIR"
 
 # Prepare build environment
 printf '\n\n--- Prepare build environment at %s...\n' "$TEMPDIR"
