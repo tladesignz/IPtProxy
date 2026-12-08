@@ -2,13 +2,14 @@
 
 TARGET=ios,iossimulator,macos
 OUTPUT=IPtProxy.xcframework
+REQUIRED_GO_VERSION="go1.27.4"
 MIN_ANDROID_API_LEVEL=24
 
 if [ "$1" = "android" ]; then
   # excludes 32bit x86 architecture, add it if needed with android/386
   TARGET=android/arm64,android/arm,android/amd64
   OUTPUT=IPtProxy.aar
-  FORCED_NDK_VERSION=30.0.16248370
+  REQUIRED_NDK_VERSION=30.0.16248370
 
   NDK_SOURCE_PROPERTIES="$ANDROID_NDK_HOME/source.properties"
 
@@ -17,10 +18,11 @@ if [ "$1" = "android" ]; then
     exit 1
   fi
 
-  NDK_VERSION=$(grep "Pkg.Revision" "$NDK_SOURCE_PROPERTIES" | cut -d' ' -f3)
+  CURRENT_NDK_VERSION=$(grep "Pkg.Revision" "$NDK_SOURCE_PROPERTIES" | cut -d' ' -f3)
 
-  if [ "$NDK_VERSION" != "$FORCED_NDK_VERSION" ]; then
-    echo "--- Reproducible build: Android NDK needs to be of version $FORCED_NDK_VERSION, but is version $NDK_VERSION. Please direct 'ANDROID_NDK_HOME' to the required NDK."
+  if [ "$CURRENT_NDK_VERSION" != "$REQUIRED_NDK_VERSION" ]; then
+    echo "--- Reproducible build: Android NDK version $REQUIRED_NDK_VERSION is required, but version $CURRENT_NDK_VERSION is installed."
+    echo "--- Please install and direct 'ANDROID_NDK_HOME' to the required NDK."
     exit 1
   fi
 fi
@@ -32,8 +34,12 @@ if [ -e $OUTPUT ]; then
     exit
 fi
 
-# Install dependencies. Go itself is a prerequisite.
-printf '\n--- Golang 1.26 or up needs to be installed! Try "brew install go" on MacOS or "snap install go --classic" on Linux if we fail further down!'
+CURRENT_GO_VERSION=$(go version | awk '{print $3}')
+if [ "$CURRENT_GO_VERSION" != "$REQUIRED_GO_VERSION" ]; then
+  echo "--- Reproducible build: Golang version $REQUIRED_GO_VERSION is required, but version $CURRENT_GO_VERSION is installed."
+  echo '--- Please install the required Go version. Try "brew install go" on MacOS or "snap install go --classic" on Linux.'
+  exit 1
+fi
 
 # Fetch DNSTT submodule.
 printf '\n\n--- Fetching transport dependencies...\n'
