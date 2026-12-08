@@ -8,7 +8,7 @@ if [ "$1" = "android" ]; then
   # excludes 32bit x86 architecture, add it if needed with android/386
   TARGET=android/arm64,android/arm,android/amd64
   OUTPUT=IPtProxy.aar
-  MIN_NDK_VERSION=30
+  FORCED_NDK_VERSION=30.0.16248370
 
   NDK_SOURCE_PROPERTIES="$ANDROID_NDK_HOME/source.properties"
 
@@ -19,10 +19,8 @@ if [ "$1" = "android" ]; then
 
   NDK_VERSION=$(grep "Pkg.Revision" "$NDK_SOURCE_PROPERTIES" | cut -d' ' -f3)
 
-  NDK_MAJOR_VERSION=${NDK_VERSION%%.*}
-
-  if [ "$NDK_MAJOR_VERSION" -lt "$MIN_NDK_VERSION" ]; then
-    echo "--- Android NDK version $NDK_VERSION too old. Use at least version $MIN_NDK_VERSION."
+  if [ "$NDK_VERSION" != "$FORCED_NDK_VERSION" ]; then
+    echo "--- Reproducible build: Android NDK needs to be of version $FORCED_NDK_VERSION, but is version $NDK_VERSION. Please direct 'ANDROID_NDK_HOME' to the required NDK."
     exit 1
   fi
 fi
