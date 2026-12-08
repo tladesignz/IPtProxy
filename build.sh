@@ -52,7 +52,8 @@ else
 fi
 
 TEMPDIR="/tmp/ipt"
-rm -rf "$TEMPDIR" && mkdir "$TEMPDIR"
+rm -rf "$TEMPDIR"
+mkdir "$TEMPDIR"
 
 # Prepare build environment
 printf '\n\n--- Prepare build environment at %s...\n' "$TEMPDIR"
