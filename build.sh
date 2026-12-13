@@ -69,6 +69,13 @@ cp -a dnstt "$TEMPDIR/"
 printf '\n\n--- Compile %s...\n' "$OUTPUT"
 export GOPRIVATE=gitlab.torproject.org
 cd "$TEMPDIR/IPtProxy.go" || exit 1
+
+
+if ! go mod verify; then
+  echo "go mod verify failed" >&2
+  exit 1
+fi
+
 go run golang.org/x/mobile/cmd/gomobile@latest init
 
 MACOSX_DEPLOYMENT_TARGET=12.0 \
