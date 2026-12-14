@@ -1,6 +1,6 @@
 module github.com/tladesignz/IPtProxy.git
 
-go 1.26.10
+go 1.27.4
 
 tool golang.org/x/mobile/cmd/gomobile
 
