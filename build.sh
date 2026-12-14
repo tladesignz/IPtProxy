@@ -2,7 +2,7 @@
 
 TARGET=ios,iossimulator,macos
 OUTPUT=IPtProxy.xcframework
-REQUIRED_GO_VERSION="go1.27.4"
+REQUIRED_GO_VERSION="go1.27.5"
 MIN_ANDROID_API_LEVEL=24
 
 if [ "$1" = "android" ]; then
