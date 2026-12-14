@@ -4,6 +4,7 @@ import (
 	"log"
 	"runtime"
 	"time"
+
 	ptlog "gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird/common/log"
 	"gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2/common/covertdtls"
 	"gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/v2/common/event"
@@ -106,7 +107,14 @@ type SnowflakeProxy struct {
 	NATTypeMeasurementInterval int64
 
 	// PollInterval - In seconds. How often to ask the broker for a new client. Defaults to 5 seconds if <= 0.
+	// PollInterval is a deprecated, fallback value for how often to ask the broker for a new client.
+	// Proxies will dynamically adjust their poll interval based on broker recommendation.
 	PollInterval int
+
+	// MinPollInterval - In seconds. Minimum time interval between when the proxy asks the broker for a client.
+	// A proxy will never poll more frequently than the MinPollInterval, regardless of the broker
+	// recommended poll interval value. Defaults to 1 second, if <= 0.
+	MinPollInterval int
 
 	// ClientEvents - A delegate which is called when a client successfully connected, disconnected, failed, or to
 	// receive statistics.
@@ -149,6 +157,10 @@ func (sp *SnowflakeProxy) Start() error {
 		sp.PollInterval = 0
 	}
 
+	if sp.MinPollInterval < 0 {
+		sp.MinPollInterval = 0
+	}
+
 	if sp.ProxyTypeIdentifier == "" {
 		// "iptproxy-$PLATFORM/ARCHITECTURE"
 		sp.ProxyTypeIdentifier = "iptproxy-" + runtime.GOOS + "/" + runtime.GOARCH
@@ -173,6 +185,7 @@ func (sp *SnowflakeProxy) Start() error {
 
 	sp.proxy = &sfp.SnowflakeProxy{
 		PollInterval:                    time.Duration(sp.PollInterval) * time.Second,
+		MinPollInterval:                 time.Duration(sp.MinPollInterval) * time.Second,
 		Capacity:                        uint(sp.Capacity),
 		STUNURL:                         sp.StunServer,
 		BrokerURL:                       sp.BrokerUrl,
