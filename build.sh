@@ -14,15 +14,15 @@ if [ "$1" = "android" ]; then
   NDK_SOURCE_PROPERTIES="$ANDROID_NDK_HOME/source.properties"
 
   if [ ! -f "$NDK_SOURCE_PROPERTIES" ]; then
-    echo "--- Android NDK not found or too old."
+    echo "ERROR: Android NDK not found or too old." >&2
     exit 1
   fi
 
   CURRENT_NDK_VERSION=$(grep "Pkg.Revision" "$NDK_SOURCE_PROPERTIES" | cut -d' ' -f3)
 
   if [ "$CURRENT_NDK_VERSION" != "$REQUIRED_NDK_VERSION" ]; then
-    echo "--- Reproducible build: Android NDK version $REQUIRED_NDK_VERSION is required, but version $CURRENT_NDK_VERSION is installed."
-    echo "--- Please install and direct 'ANDROID_NDK_HOME' to the required NDK."
+    echo "ERROR: Android NDK version $REQUIRED_NDK_VERSION is required, but version $CURRENT_NDK_VERSION is installed." >&2
+    echo "Please install and direct 'ANDROID_NDK_HOME' to the required NDK." >&2
     exit 1
   fi
 fi
@@ -36,17 +36,17 @@ fi
 
 CURRENT_GO_VERSION=$(go version | awk '{print $3}')
 if [ "$CURRENT_GO_VERSION" != "$REQUIRED_GO_VERSION" ]; then
-  echo "--- Reproducible build: Golang version $REQUIRED_GO_VERSION is required, but version $CURRENT_GO_VERSION is installed."
-  echo '--- Please install the required Go version. Try "brew install go" on MacOS or "snap install go --classic" on Linux.'
+  echo "ERROR: Golang version $REQUIRED_GO_VERSION is required, but version $CURRENT_GO_VERSION is installed." >&2
+  echo 'Please install the required Go version. Try "brew install go" on MacOS or "snap install go --classic" on Linux.' >&2
   exit 1
 fi
 
 # Fetch DNSTT submodule.
 printf '\n\n--- Fetching transport dependencies...\n'
-if test -e ".git"; then
+if [ -e ".git" ]; then
     # There's a .git directory - we must be in the development pod.
     git submodule update --init --recursive
-    cd dnstt ||exit 1
+    cd dnstt || exit 1
     git reset --hard
     git clean -fdx
     cd ..
@@ -67,12 +67,12 @@ cp -a dnstt "$TEMPDIR/"
 
 # Compile framework.
 printf '\n\n--- Compile %s...\n' "$OUTPUT"
+
 export GOPRIVATE=gitlab.torproject.org
 cd "$TEMPDIR/IPtProxy.go" || exit 1
 
-
 if ! go mod verify; then
-  echo "go mod verify failed" >&2
+  echo "ERROR: go mod verify failed." >&2
   exit 1
 fi
 
