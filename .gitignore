@@ -147,9 +147,6 @@ iOSInjectionProject/
 # No IntelliJ stuff.
 .idea
 
-# Vagrant
-.vagrant
-
 # Android publishing stuff.
 IPtProxy.aar
 IPtProxy-sources.jar
