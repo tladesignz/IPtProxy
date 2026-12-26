@@ -608,5 +608,5 @@ func SnowflakeVersion() string {
 //
 //goland:noinspection GoUnusedExportedFunction
 func LyrebirdVersion() string {
-	return "lyrebird-0.10.1"
+	return "lyrebird-0.10.2"
 }
