@@ -1,5 +1,17 @@
 # IPtProxy Changelog
 
+## 5.11.0
+- Updated Lyrebird to version 0.10.2.
+- Updated Snowflake to version 2.15.5.
+- Towards reproducibility for Android:
+  - Use fixed name tmp folder.
+  - Enforce Android NDK version.
+  - Enforce GoLang version.
+  - Make sure dependencies weren't alerted. 
+- Give up attempts to help Apple with debug symbols. Go debug symbols just don't work.
+- Updated Go to latest version 1.27.5.
+- Expose new SnowflakeProxy `MinPollInterval` argument.
+
 ## 5.10.0
 - Updated Lyrebird to version 0.10.1.
 
